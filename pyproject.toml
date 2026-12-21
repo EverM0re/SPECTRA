@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectra-memory"
+version = "0.1.0"
+description = "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4.0",
+    "transformers>=4.46.0",
+    "peft>=0.13.0",
+    "safetensors>=0.4.5",
+    "tokenizers>=0.20.0",
+    "tqdm>=4.66.0",
+]
+
+[project.scripts]
+spectra = "spectra.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["spectra*"]
