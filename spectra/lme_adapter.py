@@ -18,7 +18,11 @@ class SpectraMemory:
     memory_type = "spectra"
 
     def __init__(self, memory_params: dict[str, Any] | None = None) -> None:
-        params = dict(memory_params or {})
+        raw = dict(memory_params or {})
+        params = dict(raw.get("memory_params", {})) if isinstance(raw.get("memory_params"), dict) else {}
+        for k, v in raw.items():
+            if k != "memory_params" and k not in params:
+                params[k] = v
         self.domain = str(params.get("domain", "web"))
         self.operating_point = str(params.get("operating_point", "balanced")).lower()
         if self.operating_point not in {"fast", "balanced", "thorough"}:
@@ -33,11 +37,18 @@ class SpectraMemory:
             params.get("navigator_url") or os.environ.get("SPECTRA_NAVIGATOR_URL", "http://127.0.0.1:8002/v1")
         )
         self.navigator_model = str(params.get("navigator_model", "Qwen/Qwen3.5-4B"))
-        self.window_radius = int(params.get("window_radius", 0))
-        self.budget_chars = int(params.get("budget_chars", 88000 if self.window_radius > 0 else 28000))
-        self.exception_budget_chars = int(params.get("exception_budget_chars", 48000))
-        self.max_images = int(params.get("max_images", 4))
-        self.enable_dual_budget = bool(params.get("enable_dual_budget", True))
+        tier = str(params.get("tier", "small")).lower()
+        default_radius = 1 if tier == "medium" else 0
+        self.window_radius = int(params.get("window_radius", default_radius))
+        default_budget = 88000 if self.window_radius > 0 else 28000
+        self.budget_chars = int(params.get("budget_chars", params.get("compact_budget_chars", default_budget)))
+        self.exception_budget_chars = int(
+            params.get("exception_budget_chars", params.get("exception_recovery_budget_chars", 48000))
+        )
+        self.max_images = int(params.get("max_images", params.get("compact_max_images", 4)))
+        self.enable_dual_budget = bool(
+            params.get("enable_dual_budget", self.operating_point == "thorough" and self.window_radius == 0)
+        )
         self.max_explore_rounds = (
             int(params["max_explore_rounds"])
             if "max_explore_rounds" in params
