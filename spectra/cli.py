@@ -10,7 +10,7 @@ from .lme_adapter import SpectraMemory
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="SPECTRA: Structured Pointer Evidence Compilation CLI")
+    parser = argparse.ArgumentParser(description="SPECTRA: Structured Pinpoint Evidence Compilation CLI")
     parser.add_argument("--trajectories", type=Path, required=True, help="Path to JSONL file of trajectories")
     parser.add_argument("--question", type=str, required=True, help="Natural-language query over trajectories")
     parser.add_argument("--mode", choices=["fast", "balanced", "thorough"], default="fast")

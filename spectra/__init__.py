@@ -1,4 +1,4 @@
-"""SPECTRA: Structured Pointer Evidence Compilation over Trajectories."""
+"""SPECTRA: Structured Pinpoint Evidence Compilation over Trajectories."""
 
 from .arena_adapter import SpectraArenaMemory
 from .clients import ChatCompletionClient, EmbeddingClient

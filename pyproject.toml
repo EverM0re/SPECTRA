@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectra-memory"
-version = "0.1.0"
-description = "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory"
+version = "0.2.0"
+description = "SPECTRA: Structured Pinpoint Evidence Compilation over Trajectories for Long-Horizon Agentic Memory"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}

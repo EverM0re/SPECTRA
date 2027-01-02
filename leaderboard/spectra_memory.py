@@ -1,7 +1,6 @@
 """SPECTRA: Self-Contained Official LongMemEval-V2 Memory Module (`small` & `medium` tiers).
 
-Paper: SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory
-Repository: https://github.com/EverM0re/SPECTRA
+Paper: SPECTRA: Structured Pinpoint Evidence Compilation over Trajectories for Long-Horizon Agentic Memory
 
 Supports all six official leaderboard operating configurations out-of-the-box:
   - `small` (`window_radius=0`):
